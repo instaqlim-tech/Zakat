@@ -151,7 +151,7 @@ export const FOUR_STEPS = [
   {
     number: '04',
     title: 'Terima Resit LHDN',
-    description: 'Resit pengesahan digital dihantar ke emel anda dan sah bagi tuntutan rebat cukai.',
+    description: 'Resit pengesahan digital dihantar ke emel atau whatsapp (pilihan) dan sah bagi tuntutan rebat cukai.',
   },
 ] as const;
 
