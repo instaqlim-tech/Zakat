@@ -141,7 +141,7 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
     return Object.keys(nextErrors).length === 0;
   }
 
-  async function sendFormspreeArchive(cleanIc: string, amountNum: number) {
+  async function sendFormspreeArchive(cleanIc: string, amountNum: number): Promise<boolean> {
     try {
       const payload = new FormData();
       payload.append('nama', form.nama.trim());
@@ -154,13 +154,14 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
       if (form.kodAmil.trim()) {
         payload.append('Kod Amil', form.kodAmil.trim());
       }
-      await fetch(INSTAQLIM_CONFIG.formspreeEndpoint, {
+      const res = await fetch(INSTAQLIM_CONFIG.formspreeEndpoint, {
         method: 'POST',
         body: payload,
         headers: { Accept: 'application/json' },
       });
+      return res.ok;
     } catch {
-      // Non-blocking archive: never block Billplz checkout if email relay fails
+      return false;
     }
   }
 
@@ -177,8 +178,8 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
     const cleanIc = form.ic.replace(/[\s-]/g, '');
     const amountNum = parseFloat(form.jumlah);
 
-    // Fire Formspree archive in background without blocking Billplz checkout
-    void sendFormspreeArchive(cleanIc, amountNum);
+    // Fire Formspree archive in parallel
+    const formspreePromise = sendFormspreeArchive(cleanIc, amountNum);
 
     try {
       const response = await fetch('/api/billplz/create-bill', {
@@ -198,6 +199,34 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
           kodAmil: form.kodAmil.trim(),
         }),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      const isStaticHost =
+        response.status === 404 ||
+        response.status === 405 ||
+        !contentType.includes('application/json');
+
+      if (isStaticHost) {
+        const archivedOk = await formspreePromise;
+        if (archivedOk) {
+          setGeneratedBill({
+            nama: form.nama.trim(),
+            jenis: form.jenis,
+            jumlah: amountNum,
+            email: form.email.trim(),
+            billUrl: INSTAQLIM_CONFIG.billplzCatalogUrl,
+            isDirectApiBill: false,
+            notice: `Sila lengkapkan transaksi pembayaran zakat anda melalui gerbang rasmi Billplz di bawah. Resit digital akan dihantar ke ${form.email.trim()}.`,
+          });
+          onNotify('Maklumat pembayar direkodkan. Sila teruskan ke gerbang Billplz.', 'success');
+        } else {
+          const msg =
+            'Ralat berlaku semasa menghantar rekod. Sila cuba semula atau teruskan melalui pautan rasmi Billplz.';
+          setSubmitError(msg);
+          onNotify(msg, 'error');
+        }
+        return;
+      }
 
       const data = (await response.json().catch(() => ({}))) as {
         billId?: string;
@@ -233,8 +262,7 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
           email: form.email.trim(),
           billUrl: safeFallback,
           isDirectApiBill: false,
-          notice:
-            'Kunci Billplz API belum diaktifkan di panel Secrets pelayan. Rekod anda telah dihantar dan anda masih boleh melengkapkan bayaran melalui Katalog Billplz rasmi di bawah.',
+          notice: `Sila lengkapkan transaksi pembayaran zakat anda melalui gerbang rasmi Billplz di bawah. Resit digital akan dihantar ke ${form.email.trim()}.`,
         });
         onNotify('Maklumat direkodkan. Teruskan ke Katalog Billplz rasmi.', 'success');
       } else {
@@ -243,10 +271,24 @@ export function PaymentSection({ prefill, onNotify }: PaymentSectionProps) {
         onNotify(msg, 'error');
       }
     } catch {
-      const fallbackMsg =
-        'Gangguan sambungan ke pelayan dikesan. Sila cuba semula atau teruskan melalui pautan rasmi Billplz.';
-      setSubmitError(fallbackMsg);
-      onNotify(fallbackMsg, 'error');
+      const archivedOk = await formspreePromise;
+      if (archivedOk) {
+        setGeneratedBill({
+          nama: form.nama.trim(),
+          jenis: form.jenis,
+          jumlah: amountNum,
+          email: form.email.trim(),
+          billUrl: INSTAQLIM_CONFIG.billplzCatalogUrl,
+          isDirectApiBill: false,
+          notice: `Sila lengkapkan transaksi pembayaran zakat anda melalui gerbang rasmi Billplz di bawah. Resit digital akan dihantar ke ${form.email.trim()}.`,
+        });
+        onNotify('Maklumat pembayar direkodkan. Sila teruskan ke gerbang Billplz.', 'success');
+      } else {
+        const fallbackMsg =
+          'Gangguan sambungan dikesan. Sila cuba semula atau teruskan melalui pautan rasmi Billplz.';
+        setSubmitError(fallbackMsg);
+        onNotify(fallbackMsg, 'error');
+      }
     } finally {
       setIsSubmitting(false);
     }
