@@ -1,0 +1,32 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Proxy /api/billplz/* requests to the Netlify Serverless Function
+[[redirects]]
+  from = "/api/billplz/*"
+  to = "/.netlify/functions/billplz/:splat"
+  status = 200
+  force = true
+
+# SPA fallback (serves static files like robots.txt & assets first)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Performance & Security Headers
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

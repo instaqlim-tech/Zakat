@@ -1,0 +1,6 @@
+{
+  "name": "Jom Bayar Zakat Selangor | INSTAQLIM",
+  "description": "Portal rasmi bayaran dan kalkulator 8 jenis zakat Selangor bersama INSTAQLIM, Penolong Amil Bertauliah Lembaga Zakat Selangor (LZS). Resit sah rebat cukai LHDN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

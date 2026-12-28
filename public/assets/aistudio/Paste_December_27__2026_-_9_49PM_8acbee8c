@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jom Bayar Zakat Selangor | INSTAQLIM</title>
+    <meta name="description" content="Platform zakat online yang dipercayai untuk masyarakat Selangor. Kira 8 jenis zakat dengan tepat.">
+
+<!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+<!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --primary: #047857;
+            --primary-dark: #064e3b;
+            --accent: #d4af37;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+/* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); font-weight: 700; }
+        .section-title::after { content: ''; display: block; width: 80px; height: 4px; background: var(--accent); margin: 10px auto 0; border-radius: 2px; }
+
+/* --- NAVIGATION --- */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { font-weight: 700; font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        /* Logo Styling */
+        .logo img {
+            height: 45px; /* Menetapkan tinggi logo supaya sepadan */
+            object-fit: contain; /* Memastikan gambar tidak terpotong */
+        }
+        .nav-links { display: flex; list-style: none; gap: 20px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.9rem; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--primary); cursor: pointer; }
+
+/* --- HERO SECTION --- */
+        .hero {
+            position: relative; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; overflow: hidden; margin-top: 60px;
+        }
+        /* Added transparent background with helping hands */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://arleta.site/interactivelink/2950/Agihan-Muallaf-edit.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        .hero-content { z-index: 2; padding: 20px; opacity: 0; animation: heroEnter 1s ease forwards 0.5s; }
+        @keyframes heroEnter { to { opacity: 1; transform: translateY(0); } }
+
+/* HERO LOGO STYLING */
+        .lzs-logo {
+            display: block;
+            margin: 0 auto 25px; /* Centered with margin bottom */
+            max-width: 250px;
+            width: 80%; /* Responsive width */
+            height: auto;
+        }
+
+.hero h1 { font-family: 'Amiri', serif; font-size: 3.5rem; margin-bottom: 10px; text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .hero h2 { font-size: 2rem; font-weight: 300; margin-bottom: 30px; color: #e2e8f0; }
+        .btn-cta {
+            background-color: var(--accent); color: white; padding: 18px 40px; font-size: 1.2rem; border-radius: 50px; text-decoration: none; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4); transition: var(--transition); display: inline-flex; align-items: center; gap: 10px; border: none; cursor: pointer;
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6); }
+        #particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+/* --- SECTIONS GENERAL --- */
+        section { padding: 80px 0; }
+
+/* --- PAYMENT FORM SECTION --- */
+        .grid-2-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+        .card { background: white; padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); transition: var(--transition); }
+        .card:hover { transform: translateY(-5px); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-dark); }
+        .form-control { width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.1); }
+        .lafaz-box { background: #f1f5f9; padding: 15px; border-radius: 8px; border-left: 4px solid var(--accent); font-style: italic; color: var(--text-light); min-height: 80px; margin-bottom: 20px; font-size: 0.95rem; }
+
+/* --- ADVANCED CALCULATOR UI (TABS) --- */
+        .calculator-wrapper {
+            background: white; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid #e2e8f0;
+        }
+        .calc-tabs { display: flex; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
+        .tab-btn { padding: 15px 20px; background: none; border: none; font-family: inherit; font-weight: 600; color: var(--text-light); cursor: pointer; transition: var(--transition); white-space: nowrap; border-bottom: 3px solid transparent; }
+        .tab-btn:hover { color: var(--primary); background: rgba(255,255,255,0.5); }
+        .tab-btn.active { color: var(--primary); background: white; border-bottom-color: var(--primary); }
+        .calc-content { padding: 30px; display: none; animation: fadeIn 0.4s ease; }
+        .calc-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px; }
+        .input-group { display: flex; flex-direction: column; }
+        .form-hint { font-size: 0.8rem; color: var(--text-light); margin-top: 5px; }
+
+/* Info Box for Gold */
+        .gold-info-box {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--accent);
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #92400e;
+            border-radius: 0 8px 8px 0;
+        }
+
+.calc-result { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 8px; margin-top: 25px; display: none; }
+        .calc-result.error { background: #fef2f2; border-color: #fecaca; }
+        .result-label { font-size: 0.9rem; color: var(--text-light); margin-bottom: 5px; }
+        .result-value { font-size: 2rem; font-weight: 700; color: var(--primary); }
+        .result-sub { font-size: 0.9rem; color: var(--text-dark); margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(0,0,0,0.1); line-height: 1.6; }
+        .btn-calc { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); }
+        .btn-calc:hover { background: var(--primary-dark); }
+
+/* --- STEPS & GALLERY --- */
+        .steps-container { display: flex; justify-content: space-between; position: relative; margin-top: 50px; }
+        .step-item { text-align: center; position: relative; z-index: 2; flex: 1; }
+        .step-icon { width: 70px; height: 70px; background: var(--white); border: 2px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 1.5rem; color: var(--primary); transition: var(--transition); }
+        .step-item:hover .step-icon { background: var(--primary); color: var(--white); transform: scale(1.1); }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .gallery-item { position: relative; border-radius: var(--radius); overflow: hidden; height: 250px; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); color: white; opacity: 0; transition: var(--transition); transform: translateY(20px); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; transform: translateY(0); }
+
+/* --- ACCORDION (FAQ & GUIDE) --- */
+        .accordion-item { background: white; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden; }
+        .accordion-header { padding: 15px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--primary); transition: background 0.3s; }
+        .accordion-header:hover { background: #f1f5f9; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; padding: 0 20px; }
+        .accordion-content p { padding: 15px 0; color: var(--text-light); border-top: 1px solid #f1f5f9; }
+
+/* --- FOOTER --- */
+        footer { background: var(--primary-dark); color: white; padding: 60px 0 20px; }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h3 { color: var(--accent); margin-bottom: 20px; }
+        .social-links a { color: white; font-size: 1.5rem; margin-right: 15px; transition: var(--transition); }
+        .social-links a:hover { color: var(--accent); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; color: #94a3b8; }
+
+/* --- TOAST --- */
+        #toast { visibility: hidden; min-width: 250px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 16px; position: fixed; z-index: 2000; left: 50%; bottom: 30px; transform: translateX(-50%); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+/* --- SCROLL REVEAL --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- USTAZ FLOATING BUTTON --- */
+        .ustaz-float-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column-reverse; /* Button below bubble */
+            align-items: center;
+        }
+
+.chat-bubble {
+            background-color: white;
+            color: var(--text-dark);
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            position: relative;
+            opacity: 0; /* Hidden by default */
+            transform: scale(0.8);
+            transform-origin: bottom center;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            width: 220px;
+            cursor: pointer;
+            border: 2px solid var(--primary);
+            text-decoration: none;
+        }
+
+/* Arrow for bubble */
+        .chat-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border-bottom: 2px solid var(--primary);
+            border-right: 2px solid var(--primary);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+/* Show bubble on hover */
+        .ustaz-float-wrapper:hover .chat-bubble {
+            opacity: 1;
+            transform: scale(1) translateY(-10px); /* Pop up effect */
+        }
+
+.chat-bubble:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+.ustaz-btn {
+            width: 70px;
+            height: 70px;
+            background-color: white; 
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            animation: float-anim 3s ease-in-out infinite; /* Bobbing animation */
+            transition: all 0.3s ease;
+        }
+
+.ustaz-btn:hover {
+            transform: scale(1.1);
+            background-color: var(--accent);
+            border-color: white;
+        }
+
+.ustaz-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+@keyframes float-anim {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+@media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: white; padding: 20px; box-shadow: 0 10px 10px rgba(0,0,0,0.05); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.5rem; }
+            .grid-2-col { grid-template-columns: 1fr; }
+            .steps-container { flex-direction: column; gap: 30px; }
+            .step-item { display: flex; align-items: center; gap: 20px; text-align: left; }
+             .step-icon { margin: 0; }
+            /* Adjust Ustaz button for mobile */
+            .ustaz-float-wrapper { bottom: 20px; right: 20px; }
+            .ustaz-btn { width: 60px; height: 60px; }
+            .chat-bubble { font-size: 0.8rem; width: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header / Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <!-- GANTI ICON DENGAN IMEJ LOGO -->
+                    <img src="https://arleta.site/interactivelink/2950/Logo-Maahad.JPG" alt="Logo INSTAQLIM">
+                    <span>INSTAQLIM</span>
+                </div>
+                <div class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Utama</a></li>
+                    <li><a href="#bayar">Bayar Zakat</a></li>
+                    <li><a href="#kalkulator">Kalkulator</a></li>
+                    <li><a href="#panduan">Panduan</a></li>
+                    <li><a href="#laporan">Agihan</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+<!-- Hero Section -->
+    <section id="home" class="hero">
+        <canvas id="particles"></canvas>
+        <div class="hero-content">
+<!-- LZS LOGO ADDED HERE -->
+            <img src="https://arleta.site/interactivelink/2950/Logo-LZS-dan-PA.png" alt="LZS Logo" class="lzs-logo">
+
+<h1>Jom Bayar Zakat Selangor</h1>
+            <h2>Mudah, Pantas & Diyakini</h2>
+            <div style="margin-top: 20px;">
+                <a href="https://catalog.billplz.com/zakatINSTAQLIM/zf/zakat-lain" class="btn-cta" target="_blank" style="margin-right: 10px;">
+                    Bayar Sekarang <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#kalkulator" class="btn-cta" style="background-color: white; color: var(--primary);">
+                    Kira Zakat <i class="fas fa-calculator"></i>
+                </a>
+            </div>
+            <!-- Added new button for comprehensive calculation -->
+            <div style="margin-top: 15px;">
+                <a href="https://www.zakatselangor.com.my/kira-zakat/" class="btn-cta" target="_blank" style="background-color: var(--primary-dark); color: white;">
+                    KIRAAN KOMPREHENSIF <i class="fas fa-calculator"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+<!-- Payment Section -->
+    <section id="bayar" class="container reveal">
+        <div class="section-title">
+            <h2>Borang Pembayaran</h2>
+        </div>
+
+<div class="grid-2-col">
+            <div class="card">
+                <h3 style="margin-bottom: 20px; color: var(--primary);">Maklumat Pembayar</h3>
+                <form id="zakatForm" action="https://formspree.io/f/xjgkodqb" method="POST">
+                    <div class="form-group">
+                        <label for="nama">Nama Penuh (Seperti dalam IC)</label>
+                        <input type="text" name="nama" id="nama" class="form-control" placeholder="Seperti dalam IC/SSM" required>
+                    </div>
+                    <div class="grid-2-col" style="gap: 15px;">
+                        <div class="form-group">
+                            <label for="ic">No. KP Baru</label>
+                            <input type="text" name="ic" id="ic" class="form-control" pattern="\d{12}" placeholder="12 digit" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="poskod">Poskod</label>
+                            <input type="text" name="poskod" id="poskod" class="form-control" placeholder="Contoh: 43500" required>
+                        </div>
+                             </div>
+                    <div class="form-group">
+                        <label for="email">Emel (Menerima resit)</label>
+                        <input type="email" name="email" id="email" class="form-control" placeholder="nama@email.com" required>
+                    </div>
+                    <!-- NO HP ADDED HERE -->
+                    <div class="form-group">
+                        <label for="nohp">No. Telefon</label>
+                        <input type="tel" name="nohp" id="nohp" class="form-control" placeholder="Contoh: 0123456789" required>
+                    </div>
+
+<div class="form-group">
+                        <label for="jenis">Jenis Zakat</label>
+                        <select id="jenis" name="jenis" class="form-control" required>
+                            <option value="">-- Pilih Jenis Zakat --</option>
+                            <option value="Zakat Fitrah">Zakat Fitrah</option>
+                            <option value="Zakat Pendapatan">Zakat Pendapatan</option>
+                            <option value="Zakat Emas">Zakat Emas</option>
+                            <option value="Zakat Perniagaan">Zakat Perniagaan</option>
+                            <option value="Zakat Ternakan">Zakat Ternakan</option>
+                            <option value="Zakat Simpanan">Zakat Simpanan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlah">Jumlah (RM)</label>
+                        <input type="number" id="jumlah" name="jumlah" class="form-control" min="10" step="0.01" placeholder="Min RM 10.00" required>
+                    </div>
+<div class="form-group">
+                            <label for="Kod Amil ">Kod Amil (Kosongkan jika tidak berkenaan)</label>
+                            <input type="text" name="Kod Amil" id="Kod Amil" class="form-control" placeholder="Contoh: 01" required>
+                        </div>
+
+<div class="lafaz-box" id="lafazDisplay">Lafaz niat akan muncul di sini secara automatik...</div>
+                    <button type="button" id="submitBtn" class="btn-cta" style="width: 100%; justify-content: center; font-size: 1rem; padding: 12px;">
+                        Teruskan Bayaran
+                    </button>
+                </form>
+            </div>
+
+<div>
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">Kenapa INSTAQLIM?</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 15px; display: flex; gap: 10px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); margin-top: 4px;"></i>
+                            <div>Penolong Amil Bertauliah Lembaga Zakat Selangor.</div>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 10px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); margin-top: 4px;"></i>
+                            <div>Resit digital diterima serta-merta untuk tuntutan cukai.</div>
+                        </li>
+                        <li style="margin-bottom: 15px; display: flex; gap: 10px;">
+                            <i class="fas fa-check-circle" style="color: var(--accent); margin-top: 4px;"></i>
+                            <div>Maahad Tahfiz Vokasional yang berdaftar SAH.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Calculator Section (Enhanced 8 Types) -->
+    <section id="kalkulator" class="container reveal">
+        <div class="section-title">
+            <h2>Kalkulator Zakat Komprehensif</h2>
+        </div>
+
+<div class="calculator-wrapper">
+            <!-- Tabs -->
+            <div class="calc-tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'pendapatan')"><i class="fas fa-briefcase"></i> Pendapatan</button>
+                <button class="tab-btn" onclick="openTab(event, 'perniagaan')"><i class="fas fa-store"></i> Perniagaan</button>
+                <button class="tab-btn" onclick="openTab(event, 'pelaburan')"><i class="fas fa-chart-line"></i> Pelaburan</button>
+                <button class="tab-btn" onclick="openTab(event, 'simpanan')"><i class="fas fa-piggy-bank"></i> Simpanan</button>
+                <button class="tab-btn" onclick="openTab(event, 'kwsp')"><i class="fas fa-university"></i> KWSP</button>
+                <button class="tab-btn" onclick="openTab(event, 'emas')"><i class="fas fa-coins"></i> Emas</button>
+                <button class="tab-btn" onclick="openTab(event, 'ternakan')"><i class="fas fa-horse"></i> Ternakan</button>
+                <button class="tab-btn" onclick="openTab(event, 'perak')"><i class="fas fa-ring"></i> Perak</button>
+            </div>
+
+<!-- 1. Zakat Pendapatan (CORRECTED HK) -->
+            <div id="pendapatan" class="calc-content active">
+                <h3><i class="fas fa-user-check"></i> Zakat Pendapatan</h3>
+                <p class="form-hint" style="margin-bottom: 20px;">Formula: (Pendapatan Kasar + Bonus) - Cukai Pendapatan - EPF - Hadh Kifayah. Jika hasil melebihi Nisab, kira 2.5%.</p>
+
+<div class="form-grid">
+                    <div class="input-group">
+                        <label>Pendapatan Kasar Bulanan (RM)</label>
+                        <input type="number" id="zp_gaji" class="form-control" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label>Bonus/Lain-lain Tahunan (RM)</label>
+                        <input type="number" id="zp_bonus" class="form-control" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label>Cukai Pendapatan Tahunan (RM)</label>
+                        <input type="number" id="zp_cukai" class="form-control" placeholder="0.00">
+                        <small class="form-hint">Lihat EA Form / Resit Cukai</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Caruman EPF (Bulanan) (RM)</label>
+                        <input type="number" id="zp_epf" class="form-control" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label>Bilangan Pasangan (Isteri)</label>
+                        <input type="number" id="zp_isteri" class="form-control" value="0" min="0">
+                        <small class="form-hint">Kadar RM1,200/sebulan</small>
+                    </div>
+                    <div class="input-group">
+                        <label>Bilangan Anak/Ibu Bapa</label>
+                        <input type="number" id="zp_tanggungan" class="form-control" value="0" min="0">
+                        <small class="form-hint">Kadar RM900/seorang/sebulan</small>
+                    </div>
+                </div>
+
+<button class="btn-calc" onclick="kiraZakatPendapatan()">Kira Zakat Pendapatan</button>
+
+<div id="res_pendapatan" class="calc-result">
+                    <div class="result-label">Jumlah Zakat Pendapatan</div>
+                    <div class="result-value" id="val_pendapatan">RM 0.00</div>
+                    <div class="result-sub" id="det_pendapatan" style="white-space: pre-line;">Detail...</div>
+                </div>
+            </div>
+
+<!-- 2. Zakat Perniagaan -->
+            <div id="perniagaan" class="calc-content">
+                <h3><i class="fas fa-store"></i> Zakat Perniagaan</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Nilai Inventori Stok (RM)</label><input type="number" id="zpb_stok" class="form-control" placeholder="0.00"></div>
+                    <div class="input-group"><label>Untung Bersih Tahunan (RM)</label><input type="number" id="zpb_untung" class="form-control" placeholder="0.00"></div>
+                    <div class="input-group"><label>Hutang Perniagaan Semasa (RM)</label><input type="number" id="zpb_hutang" class="form-control" placeholder="0.00"></div>
+                </div>
+                <button class="btn-calc" onclick="kiraZakatPerniagaan()">Kira Zakat Perniagaan</button>
+                <div id="res_perniagaan" class="calc-result"><div class="result-label">Jumlah Zakat Perniagaan</div><div class="result-value" id="val_perniagaan">RM 0.00</div></div>
+            </div>
+
+<!-- 3. Zakat Pelaburan -->
+            <div id="pelaburan" class="calc-content">
+                <h3><i class="fas fa-chart-line"></i> Zakat Pelaburan (Saham/Unit Trust)</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Nilai Pasaran Semasa (RM)</label><input type="number" id="zpl_nilai" class="form-control" placeholder="0.00"></div>
+                    <div class="input-group"><label>Dividen/Terbukti (RM - Opsional)</label><input type="number" id="zpl_div" class="form-control" placeholder="0.00"></div>
+                </div>
+                <button class="btn-calc" onclick="kiraZakatPelaburan()">Kira Zakat Pelaburan</button>
+                <div id="res_pelaburan" class="calc-result"><div class="result-label">Jumlah Zakat Pelaburan</div><div class="result-value" id="val_pelaburan">RM 0.00</div></div>
+            </div>
+
+<!-- 4. Zakat Simpanan -->
+            <div id="simpanan" class="calc-content">
+                <h3><i class="fas fa-piggy-bank"></i> Zakat Simpanan</h3>
+                <div class="input-group" style="margin-bottom: 20px;"><label>Jumlah Baki Simpanan (RM)</label><input type="number" id="zs_simpanan" class="form-control" placeholder="0.00"></div>
+                <button class="btn-calc" onclick="kiraZakatSimpanan()">Kira Zakat Simpanan</button>
+                <div id="res_simpanan" class="calc-result"><div class="result-label">Jumlah Zakat Simpanan</div><div class="result-value" id="val_simpanan">RM 0.00</div></div>
+            </div>
+
+<!-- 5. Zakat KWSP -->
+            <div id="kwsp" class="calc-content">
+                <h3><i class="fas fa-university"></i> Zakat KWSP</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Jumlah Pengeluaran (RM)</label><input type="number" id="zkp_pengeluaran" class="form-control" placeholder="Jika ada pengeluaran tahun ini"></div>
+                    <div class="input-group"><label>Jumlah Baki Akaun (RM)</label><input type="number" id="zkp_baki" class="form-control" placeholder="Jumlah semasa"></div>
+                </div>
+                <button class="btn-calc" onclick="kiraZakatKWSP()">Kira Zakat KWSP</button>
+                <div id="res_kwsp" class="calc-result"><div class="result-label">Jumlah Zakat KWSP</div><div class="result-value" id="val_kwsp">RM 0.00</div></div>
+            </div>
+
+<!-- 6. Zakat Emas -->
+            <div id="emas" class="calc-content">
+                <h3><i class="fas fa-coins"></i> Zakat Emas</h3>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Jenis Simpanan</label>
+                        <select id="ze_jenis" class="form-control" onchange="updateEmasInfo()">
+                            <option value="perhiasan">Emas Perhiasan (Dipakai)</option>
+                            <option value="simpanan">Emas Simpanan / Pelaburan</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label id="ze_berat_label">Berat Emas (gram)</label>
+                        <input type="number" id="ze_berat" class="form-control" placeholder="0.00">
+                    </div>
+                    <div class="input-group">
+                        <label>Harga Semasa Emas (RM/g)</label>
+                        <input type="number" id="ze_harga" class="form-control" placeholder="Contoh: 300">
+                    </div>
+                </div>
+
+<!-- Dynamic Info Box -->
+                <div id="emas_info" class="gold-info-box">
+                    <i class="fas fa-info-circle"></i> <span id="emas_info_text">Jika dipakai, hukumnya bebas zakat kecuali berat melebihi 500 gram (Uruf). Kena zakat 2.5% pada baki lebihan tersebut.</span>
+                </div>
+
+<button class="btn-calc" onclick="kiraZakatEmas()">Kira Zakat Emas</button>
+                <div id="res_emas" class="calc-result">
+                    <div class="result-label">Jumlah Zakat Emas</div>
+                    <div class="result-value" id="val_emas">RM 0.00</div>
+                    <div class="result-sub" id="det_emas" style="white-space: pre-line;">Detail...</div>
+                </div>
+            </div>
+
+<!-- 7. Zakat Ternakan -->
+            <div id="ternakan" class="calc-content">
+                <h3><i class="fas fa-horse"></i> Zakat Ternakan</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Jenis Ternakan</label><select id="zt_jenis" class="form-control"><option value="lembu">Lembu / Kerbau</option><option value="kambing">Kambing / biri-biri</option><option value="unta">Unta</option></select></div>
+                    <div class="input-group"><label>Bilangan Ternakan (Ekor)</label><input type="number" id="zt_bil" class="form-control" placeholder="0"></div>
+                    <div class="input-group"><label>Harga Pasaran Seekor (RM)</label><input type="number" id="zt_harga" class="form-control" placeholder="0.00"></div>
+                </div>
+                <button class="btn-calc" onclick="kiraZakatTernakan()">Kira Zakat Ternakan</button>
+                <div id="res_ternakan" class="calc-result"><div class="result-label">Jumlah Zakat Ternakan</div><div class="result-value" id="val_ternakan">RM 0.00</div><div class="result-sub" id="det_ternakan">Perincian...</div></div>
+            </div>
+
+<!-- 8. Zakat Perak -->
+             <div id="perak" class="calc-content">
+                <h3><i class="fas fa-ring"></i> Zakat Perak</h3>
+                <div class="form-grid">
+                    <div class="input-group"><label>Berat Perak (gram)</label><input type="number" id="zp_berat" class="form-control" placeholder="0.00"></div>
+                    <div class="input-group"><label>Harga Pasaran (RM/g)</label><input type="number" id="zp_harga" class="form-control" placeholder="0.00"></div>
+                </div>
+                <button class="btn-calc" onclick="kiraZakatPerak()">Kira Zakat Perak</button>
+                <div id="res_perak" class="calc-result"><div class="result-label">Jumlah Zakat Perak</div><div class="result-value" id="val_perak">RM 0.00</div></div>
+            </div>
+        </div>
+    </section>
+
+<!-- Steps Section -->
+    <section class="container reveal">
+        <div class="section-title"><h2>4 Langkah Mudah</h2></div>
+        <div class="steps-container">
+            <div class="step-item">
+                <div class="step-icon"><i class="fas fa-hand-pointer"></i></div>
+                <h3>1. Pilih</h3>
+            </div>
+            <div class="step-item">
+                <div class="step-icon"><i class="fas fa-calculator"></i></div>
+                <h3>2. Kira</h3>
+            </div>
+            <div class="step-item">
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <h3>3. Bayar</h3>
+            </div>
+            <div class="step-item">
+                <div class="step-icon"><i class="fas fa-receipt"></i></div>
+                <h3>4. Terima</h3>
+            </div>
+        </div>
+    </section>
+
+<!-- Guide Section -->
+    <section id="panduan" class="container reveal">
+        <div class="section-title"><h2>Panduan Zakat Fitrah</h2></div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">Siapa yang Wajib? <i class="fas fa-chevron-down"></i></div>
+                <div class="accordion-content"><p>Setiap Muslim yang memiliki makanan lebih daripada keperluan hariannya pada malam 1 Syawal.</p></div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">Kadar Bayaran (Selangor) <i class="fas fa-chevron-down"></i></div>
+                <div class="accordion-content"><p>RM 7.00 / orang (berdasarkan harga beras 2.7kg).</p></div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">Waktu Pembayaran <i class="fas fa-chevron-down"></i></div>
+                <div class="accordion-content"><p>Sunat: Awal Ramadhan. Wajib: Sebelum solat Aidilfitri.</p></div>
+            </div>
+        </div>
+    </section>
+
+<!-- Gallery / Distribution -->
+    <section id="laporan" style="background-color: white;" class="reveal">
+        <div class="container">
+            <div class="section-title"><h2>Laporan Agihan Zakat</h2></div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://arleta.site/interactivelink/2950/Kongsirezeki-03.jpg" alt="Agihan Zakat">
+                    <div class="gallery-overlay"><h4>Agihan Asnaf Fakir</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://arleta.site/interactivelink/2950/Kongsirezeki-04.jpg" alt="Pendidikan">
+                    <div class="gallery-overlay"><h4>Pendidikan Tahfiz</h4></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://arleta.site/interactivelink/2950/Kongsirezeki-02.jpg" alt="Bantuan Ibadah">
+                    <div class="gallery-overlay"><h4>Bantuan Fisabilillah</h4></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- FAQ -->
+    <section id="faq" class="container reveal">
+        <div class="section-title"><h2>Soalan Lazim (FAQ)</h2></div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">Adakah resit ini sah untuk cukai? <i class="fas fa-chevron-down"></i></div>
+                <div class="accordion-content"><p>Ya, Bagi pembayar zakat individu, Slip Pengesahan Bayaran ini boleh dikemukakan kepada LHDN bagi tujuan tuntutan rebat cukai di bawah Seksyen 6A (3), Akta Cukai Pendapatan 1967. Bagi pembayar zakat bukan individu pula, slip ini boleh dikemukakan kepada LHDN bagi tujuan tuntutan tolakan cukai di bawah Seksyen 44 (11 A), Akta Cukai Pendapatan 1967.</p></div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">Boleh bayar secara ansuran? <i class="fas fa-chevron-down"></i></div>
+                <div class="accordion-content"><p>Ya, untuk Zakat Pendapatan, anda boleh membuat potongan bulanan melalui majikan.</p></div>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>INSTAQLIM</h3>
+                    <p>Institut Tahfiz Al-Quran lil Muttaqin.</p>
+                    <p style="margin-top: 10px;">Kompleks Sumur Bakti, Jalan Sg. Lalang, Sg. Tekala, 43500 Semenyih.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-phone"></i> +60 13-207 90409</p>
+                    <p><i class="fas fa-envelope"></i> amil.instaqlim@gmail.com</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="https://web.facebook.com/instaqlim"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/instaqlim.official/#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://MUDIRinstaqlim.wasap.my"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">© 2026 INSTAQLIM. Hak Cipta Terpelihara.</div>
+        </div>
+    </footer>
+
+<!-- --- USTAZ FLOATING BUTTON --- -->
+    <div class="ustaz-float-wrapper">
+        <!-- Chat Bubble (Muncul Bila Hover) -->
+        <a href="#kalkulator" class="chat-bubble">
+            CHAT SAYA UNTUK BANTU<br>KIRAKAN ZAKAT ANDA
+        </a>
+
+<!-- Ustaz Character Button -->
+        <div class="ustaz-btn" onclick="window.location.href='https://MUDIRinstaqlim.wasap.my'">
+            <!-- GANTIK src DI BAWAH UNTUK GAMBAR WATAK USTAZ ANDA -->
+            <img src="https://arleta.site/interactivelink/2950/Logo-Maahad.JPG" alt="Ustaz Avatar">
+        </div>
+    </div>
+
+<!-- Toast -->
+    <div id="toast">Mesej</div>
+
+<script>
+        // --- CONSTANTS (UPDATED HK RATES) ---
+        const NISAB_ZAKAT = 21960; 
+        
+        // Kadar Hadh Kifayah (Tahunan) - Mengikut piawai lebih realistik LZS
+        const HK_DIRI = 14400;   // RM 1,200 sebulan
+        const HK_ISTERI = 14400; // RM 1,200 sebulan
+        const HK_TANGGUNGAN = 10800; // RM 900 sebulan (Anak/Ibu Bapa)
+
+        // --- UTILS ---
+        function toggleMenu() { document.querySelector('.nav-links').classList.toggle('active'); }
+        function showToast(msg) {
+            var x = document.getElementById("toast"); x.innerText = msg; x.className = "show";
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+        function formatRM(num) { return "RM " + num.toLocaleString('ms-MY', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+        function openTab(evt, zakatType) {
+            var i, tabcontent, tablinks; tabcontent = document.getElementsByClassName("calc-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; tabcontent[i].classList.remove("active"); }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+            document.getElementById(zakatType).style.display = "block";
+            setTimeout(() => { document.getElementById(zakatType).classList.add("active"); }, 10);
+            evt.currentTarget.className += " active";
+        }
+        function toggleAccordion(element) {
+            element.classList.toggle('active'); const content = element.nextElementSibling; const icon = element.querySelector('i');
+            if (content.style.maxHeight) { content.style.maxHeight = null; icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); }
+            else { content.style.maxHeight = content.scrollHeight + "px"; icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); }
+        }
+        function showResult(id, val, subText = "", isError = false) {
+            const box = document.getElementById(id); const valEl = document.getElementById(id.replace('res_', 'val_')); const subEl = document.getElementById(id.replace('res_', 'det_'));
+            box.style.display = 'block'; valEl.innerText = formatRM(val);
+            if(isError) { box.classList.add('error'); valEl.style.color = '#dc2626'; if(subEl) subEl.innerText = subText; else valEl.innerText = subText; }
+            else { box.classList.remove('error'); valEl.style.color = '#047857'; if(subEl) subEl.innerText = subText; }
+        }
+
+        // --- DYNAMIC LAFAZ FOR FORM ---
+        const namaInput = document.getElementById('nama'); const jenisInput = document.getElementById('jenis'); const jumlahInput = document.getElementById('jumlah'); const lafazDisplay = document.getElementById('lafazDisplay');
+        function updateLafaz() {
+            const nama = namaInput.value || "[Nama]"; const jenis = jenisInput.value || "[Jenis Zakat]"; const jumlah = parseFloat(jumlahInput.value) ? parseFloat(jumlahInput.value).toFixed(2) : "[Jumlah]";
+            if(jenisInput.value && jumlahInput.value) {
+                lafazDisplay.style.color = "var(--primary-dark)"; lafazDisplay.style.fontWeight = "bold";
+                lafazDisplay.innerHTML = `Saya <b>${nama}</b> berniat mengeluarkan <b>Zakat ${jenis}</b> sebanyak <b>RM ${jumlah}</b> kerana Allah Ta'ala.`;
+            } else { lafazDisplay.style.color = "var(--text-light)"; lafazDisplay.style.fontWeight = "normal"; lafazDisplay.innerHTML = "Lafaz niat akan muncul di sini secara automatik..."; }
+        }
+        [namaInput, jenisInput, jumlahInput].forEach(input => { input.addEventListener('input', updateLafaz); });
+
+        // --- FORM SUBMISSION (FIXED & WITH PHONE) ---
+        document.getElementById('submitBtn').addEventListener('click', function(e) {
+            e.preventDefault(); // Halang form dari submit secara biasa
+
+            // 1. Validation (Cek jumlah sebelum hantar ke form)
+            const jumlah = parseFloat(document.getElementById('jumlah').value);
+            if (isNaN(jumlah) || jumlah < 10) {
+                showToast("Jumlah minimum zakat adalah RM 10.00");
+                return;
+            }
+
+            // 2. Persediaan Data
+            const form = document.getElementById("zakatForm");
+            const data = new FormData(form);
+            const button = this;
+            const originalText = button.innerText;
+            
+            button.innerText = "Memproses...";
+            button.disabled = true;
+
+            // 3. Hantar data ke Formspree
+            fetch(form.action, {
+                method: "POST",
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    // Berjaya hantar emel
+                    showToast("Maklumat pembayaran berjaya dihantar!");
+                    
+                    // 4. Dapatkan butiran untuk bayaran
+                    const jenis = document.getElementById('jenis').value;
+                    
+                    // 5. Buka Payment Gateway selepas 1 saat (supaya user nampak mesej berjaya)
+                    setTimeout(() => {
+                        if(jenis === "Zakat Fitrah") { 
+                            showToast("Pautan Zakat Fitrah (Demo)"); 
+                        } else { 
+                            window.open('https://www.billplz.com/zakatINSTAQLIM', '_blank');
+                        }
+                        button.innerText = originalText;
+                        button.disabled = false;
+                    }, 1000);
+
+                } else {
+                    // Handle errors dari Formspree
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            showToast(data["errors"].map(error => error["message"]).join(", "));
+                        } else {
+                            showToast("Ralat berlaku. Sila cuba lagi.");
+                        }
+                    });
+                    button.innerText = originalText;
+                    button.disabled = false;
+                }
+            }).catch(error => {
+                showToast("Ralat sambungan: " + error.message);
+                button.innerText = originalText;
+                button.disabled = false;
+            });
+        });
+
+        // --- CALCULATOR LOGIC ---
+        
+        // --- GOLD INFO UPDATE ---
+        function updateEmasInfo() {
+            const jenis = document.getElementById('ze_jenis').value;
+            const label = document.getElementById('ze_berat_label');
+            const infoText = document.getElementById('emas_info_text');
+
+            if (jenis === 'perhiasan') {
+                label.innerText = "Berat Emas (gram) - >500g dikenakan zakat";
+                infoText.innerHTML = "Emas perhiasan yang dipakai bebas zakat <b>KECUALI</b> beratnya melebihi <b>500 gram</b> (Uruf). Zakat hanya dikenakan pada baki lebihan.";
+            } else {
+                label.innerText = "Berat Emas (gram) - >85g dikenakan zakat";
+                infoText.innerHTML = "Emas simpanan/pelaburan dikenakan zakat <b>keseluruhan</b> jika beratnya mencapai <b>85 gram</b> (Nisab).";
+            }
+        }
+
+        // --- UPDATED INCOME ZAKAT LOGIC ---
+        function kiraZakatPendapatan() {
+            const gaji = parseFloat(document.getElementById('zp_gaji').value) || 0;
+            const bonus = parseFloat(document.getElementById('zp_bonus').value) || 0;
+            const cukai = parseFloat(document.getElementById('zp_cukai').value) || 0;
+            const epf = parseFloat(document.getElementById('zp_epf').value) || 0;
+            const isteri = parseInt(document.getElementById('zp_isteri').value) || 0;
+            const tanggungan = parseInt(document.getElementById('zp_tanggungan').value) || 0;
+
+            // 1. Pendapatan Kasar Tahunan
+            const tahunan = (gaji * 12) + bonus;
+            
+            // 2. Tolakan EPF (Tahunan)
+            const epf_tahunan = epf * 12;
+
+            // 3. Hadh Kifayah Tahunan (UPDATED RATES)
+            // Diri + Isteri + Anak/Ibu Bapa
+            const hk_total = HK_DIRI + (isteri * HK_ISTERI) + (tanggungan * HK_TANGGUNGAN);
+
+            // 4. Pendapatan Bersih untuk Zakat
+            const pendapatan_bersih = tahunan - cukai - epf_tahunan - hk_total;
+
+            // 5. Cek Nisab
+            if (pendapatan_bersih < NISAB_ZAKAT) { 
+                showResult('res_pendapatan', 0, `Pendapatan Bersih Zakat (${formatRM(pendapatan_bersih)}) di bawah Nisab (${formatRM(NISAB_ZAKAT)}).\n\nButiran:\n- Pendapatan Kasar: ${formatRM(tahunan)}\n- Tolakan Cukai: (${formatRM(cukai)})\n- Tolakan EPF: (${formatRM(epf_tahunan)})\n- Hadh Kifayah: (${formatRM(hk_total)})`, true); 
+            } else { 
+                const zakat = pendapatan_bersih * 0.025;
+                showResult('res_pendapatan', zakat, `Pendapatan Bersih Zakat: ${formatRM(pendapatan_bersih)}\n\nButiran:\n- Pendapatan Kasar: ${formatRM(tahunan)}\n- Tolakan Cukai: (${formatRM(cukai)})\n- Tolakan EPF: (${formatRM(epf_tahunan)})\n- Hadh Kifayah: (${formatRM(hk_total)})`); 
+            }
+        }
+
+        function kiraZakatPerniagaan() {
+            const stok = parseFloat(document.getElementById('zpb_stok').value) || 0; const untung = parseFloat(document.getElementById('zpb_untung').value) || 0; const hutang = parseFloat(document.getElementById('zpb_hutang').value) || 0;
+            const asas_zakat = stok + untung - hutang; if (asas_zakat < NISAB_ZAKAT) { showResult('res_perniagaan', 0, `Jumlah bersih di bawah Nisab.`, true); } else { showResult('res_perniagaan', asas_zakat * 0.025); }
+        }
+
+        function kiraZakatPelaburan() {
+            const nilai = parseFloat(document.getElementById('zpl_nilai').value) || 0; const div = parseFloat(document.getElementById('zpl_div').value) || 0; const asas = nilai + div; if(asas < NISAB_ZAKAT) { showResult('res_pelaburan', 0, `Nilai pelaburan di bawah Nisab.`, true); } else { showResult('res_pelaburan', asas * 0.025); }
+        }
+
+        function kiraZakatSimpanan() {
+            const amt = parseFloat(document.getElementById('zs_simpanan').value) || 0; if(amt < NISAB_ZAKAT) { showResult('res_simpanan', 0, `Baki simpanan di bawah Nisab.`, true); } else { showResult('res_simpanan', amt * 0.025); }
+        }
+
+        function kiraZakatKWSP() {
+            const pengeluaran = parseFloat(document.getElementById('zkp_pengeluaran').value) || 0; const baki = parseFloat(document.getElementById('zkp_baki').value) || 0; const asas = (pengeluaran > 0) ? pengeluaran : baki; if(asas < NISAB_ZAKAT) { showResult('res_kwsp', 0, `Jumlah di bawah Nisab.`, true); } else { showResult('res_kwsp', asas * 0.025); }
+        }
+
+        function kiraZakatEmas() {
+            const jenis = document.getElementById('ze_jenis').value; const berat = parseFloat(document.getElementById('ze_berat').value) || 0; const harga = parseFloat(document.getElementById('ze_harga').value) || 0; 
+            let beratZakat = 0;
+            let subText = "";
+            let isError = false;
+
+            if (jenis === 'perhiasan') {
+                // URUF 500g
+                if (berat > 500) {
+                    beratZakat = berat - 500;
+                    const nilaiZakat = beratZakat * harga * 0.025;
+                    subText = `Berat Total: ${berat}g\nUruf (Tidak dikenakan): 500g\nBaki Kena Zakat: <b>${beratZakat}g</b>\n(2.5% x ${beratZakat}g x RM${harga})`;
+                    showResult('res_emas', nilaiZakat, subText);
+                } else {
+                    subText = `Berat (${berat}g) tidak melebihi Uruf (500g).\nEmas perhiasan yang dipakai bebas zakat.`;
+                    showResult('res_emas', 0, subText, true);
+                }
+            } else {
+                // SIMPANAN: NISAB 85g
+                if (berat > 85) {
+                    const nilaiZakat = berat * harga * 0.025;
+                    subText = `Berat Total: ${berat}g\nNisab: 85g\nStatus: <b>Layak Zakat</b>\n(2.5% x ${berat}g x RM${harga})`;
+                    showResult('res_emas', nilaiZakat, subText);
+                } else {
+                    subText = `Berat (${berat}g) tidak mencapai Nisab (85g).\nSimpanan emas tidak layak dikenakan zakat.`;
+                    showResult('res_emas', 0, subText, true);
+                }
+            }
+        }
+
+        function kiraZakatTernakan() {
+            const jenis = document.getElementById('zt_jenis').value; const bil = parseInt(document.getElementById('zt_bil').value) || 0; const harga = parseFloat(document.getElementById('zt_harga').value) || 0; let count = 0;
+            if (jenis === 'kambing') { if (bil >= 40 && bil <= 120) count = 1; else if (bil > 120 && bil <= 200) count = 2; else if (bil > 200 && bil <= 399) count = 3; else if (bil >= 400) count = Math.floor((bil - 400) / 100) + 4; }
+            else if (jenis === 'lembu') { if (bil >= 30 && bil <= 39) count = 1; else if (bil >= 40 && bil <= 59) count = 1; else if (bil >= 60 && bil <= 69) count = 2; else if (bil >= 70) count = Math.floor(bil / 30); }
+            else { if(bil >= 5 && bil <= 9) count = 1; }
+            if (count > 0) { showResult('res_ternakan', count * harga, `Wajib keluar: ${count} ekor ternakan.`); } else { showResult('res_ternakan', 0, `Bilangan (${bil}) belum mencapai nisab.`, true); }
+        }
+
+        function kiraZakatPerak() {
+            const berat = parseFloat(document.getElementById('zp_berat').value) || 0; const harga = parseFloat(document.getElementById('zp_harga').value) || 0; const nisab_perak = 595; if(berat > nisab_perak) { showResult('res_perak', (berat * harga) * 0.025); } else { showResult('res_perak', 0, `Berat (${berat}g) belum mencapai nisab (595g).`, true); }
+        }
+
+        // --- PARTICLE & SCROLL ---
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        const canvas = document.getElementById('particles'); const ctx = canvas.getContext('2d');
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = document.querySelector('.hero').offsetHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        let particlesArray = []; const numberOfParticles = 60;
+        class Particle { constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 3 + 1; this.speedX = Math.random() * 1 - 0.5; this.speedY = Math.random() * 1 - 0.5; this.color = `rgba(255, 215, 0, ${Math.random() * 0.5 + 0.1})`; } update() { this.x += this.speedX; this.y += this.speedY; if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX; if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY; } draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
+        function initParticles() { particlesArray = []; for (let i = 0; i < numberOfParticles; i++) particlesArray.push(new Particle()); }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update(); particlesArray[i].draw();
+                for (let j = i; j < particlesArray.length; j++) {
+                    const dx = particlesArray[i].x - particlesArray[j].x; const dy = particlesArray[i].y - particlesArray[j].y; const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 100) { ctx.beginPath(); ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - distance/1000})`; ctx.lineWidth = 0.5; ctx.moveTo(particlesArray[i].x, particlesArray[i].y); ctx.lineTo(particlesArray[j].x, particlesArray[j].y); ctx.stroke(); }
+                }
+            } requestAnimationFrame(animateParticles);
+        }
+        initParticles(); animateParticles();
+    </script>
+</body>
+</html>
